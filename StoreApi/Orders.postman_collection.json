@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Замовлення",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://localhost:5122/api"
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Створити замовлення",
+      "request": {
+        "method": "POST",
+        "url": "{{url}}/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"buyer\":\"Олена\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"orderId\", pm.response.json().id);",
+              "else pm.collectionVariables.unset(\"orderId\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Список",
+      "request": {
+        "method": "GET",
+        "url": "{{url}}/orders?sort=newest&page=1&size=5"
+      }
+    },
+    {
+      "name": "Товари",
+      "request": {
+        "method": "GET",
+        "url": "{{url}}/products"
+      }
+    },
+    {
+      "name": "Додати позицію",
+      "request": {
+        "method": "POST",
+        "url": "{{url}}/items",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"orderId\":{{orderId}},\"productId\":1,\"quantity\":2,\"price\":12.5}"
+        }
+      }
+    },
+    {
+      "name": "Змінити покупця",
+      "request": {
+        "method": "PUT",
+        "url": "{{url}}/orders/{{orderId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"buyer\":\"Марія\"}"
+        }
+      }
+    },
+    {
+      "name": "Переглянути",
+      "request": {
+        "method": "GET",
+        "url": "{{url}}/orders/{{orderId}}"
+      }
+    },
+    {
+      "name": "Фільтр",
+      "request": {
+        "method": "GET",
+        "url": "{{url}}/orders?buyer=Мар&sort=buyer"
+      }
+    },
+    {
+      "name": "Видалити тестове замовлення",
+      "request": {
+        "method": "DELETE",
+        "url": "{{url}}/orders/{{orderId}}"
+      }
+    }
+  ]
+}

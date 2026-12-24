@@ -1,0 +1,32 @@
+@model StoreApi.OrdersController.Details
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Замовлення №@Model.Id</title>
+<style>
+body { font: 16px/1.5 system-ui; color: #1b3542; margin: 6vh auto; max-width: 680px; padding: 0 5vw }
+article, footer { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid #ccd9db }
+img { width: 74px; height: 74px; border-radius: 9px; object-fit: contain }
+strong { margin-left: auto }
+footer { font-size: 1.25rem; color: #006957 }
+</style>
+</head>
+<body>
+<h1>Замовлення №@Model.Id</h1>
+<p>@Model.Buyer · @Model.CreatedAt.ToString("dd.MM.yyyy")</p>
+@foreach (var item in Model.Items)
+{
+    <article>
+        @foreach (var url in item.Photos)
+        {
+            <a href="@url"><img src="@url" alt="@item.Name"></a>
+        }
+        <div>@item.Name<br>@item.Quantity × @item.Price.ToString("F2") грн</div>
+        <strong>@((item.Quantity * item.Price).ToString("F2")) грн</strong>
+    </article>
+}
+<footer>Разом <strong>@Model.Total.ToString("F2") грн</strong></footer>
+</body>
+</html>
